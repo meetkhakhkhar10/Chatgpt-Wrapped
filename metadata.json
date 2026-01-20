@@ -1,5 +1,5 @@
 {
-  "name": "Copy of ChatGPT Wrapped – Your AI Year in Review",
-  "description": "A premium, fully functional analytics dashboard that parses your exported ChatGPT data to reveal your prompting habits, top topics, and AI personality.",
+  "name": "ChatGPT Wrapped – Your AI Year in Review",
+  "description": "A high-performance, browser-only dashboard built with HTML5, CSS3, and Vanilla JavaScript. No external dependencies, 100% private.",
   "requestFramePermissions": []
 }

@@ -1,36 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ChatGPT Wrapped – Your AI Year in Review</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #000;
-            color: #fff;
-        }
-        .wrapped-gradient {
-            background: linear-gradient(135deg, #10b981 0%, #3b82f6 50%, #8b5cf6 100%);
-        }
-        .wrapped-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 1.5rem;
-        }
-        .animate-float {
-            animation: float 6s ease-in-out infinite;
-        }
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 <script type="importmap">
 {
   "imports": {
@@ -41,7 +15,169 @@
 }
 </script>
 </head>
-<body class="overflow-x-hidden">
-    <div id="root"></div>
+<body>
+    <div id="app">
+        <!-- Setup Section -->
+        <div id="setup-view">
+            <header class="hero">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="hero-content animate-float">
+                    <h1 class="gradient-text">WRAPPED</h1>
+                    <p class="subtitle">Your AI Year in Review – 2025</p>
+                    <div class="pills">
+                        <span class="pill">1,000+ PROMPTS</span>
+                        <span class="pill">DEEP ANALYTICS</span>
+                        <span class="pill">PERSONALITY REVEALED</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="instructions">
+                <h2>How to get your data</h2>
+                <div class="instruction-grid">
+                    <div class="step-card">
+                        <div class="step-num">1</div>
+                        <p>Go to ChatGPT → Settings → Data Controls</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">2</div>
+                        <p>Click “Export Data” and confirm</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">3</div>
+                        <p>Wait for the email from OpenAI</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">4</div>
+                        <p>Download and extract the ZIP file</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">5</div>
+                        <p>Find conversations.json and upload here</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="upload-section">
+                <div id="drop-zone" class="drop-zone">
+                    <div class="upload-icon">📂</div>
+                    <h3>Ready to see your year?</h3>
+                    <p>Click or drag <strong>conversations.json</strong> here</p>
+                    <input type="file" id="file-input" accept=".json" hidden>
+                </div>
+                <div id="status-msg" class="status-msg"></div>
+            </section>
+        </div>
+
+        <!-- Dashboard Section (Hidden by default) -->
+        <div id="dashboard-view" class="hidden">
+            <div class="container">
+                <section class="verdict-header">
+                    <p class="label">THE VERDICT</p>
+                    <h2 id="personality-type" class="personality-title gradient-text">KNOWLEDGE SEEKER</h2>
+                    <p id="personality-desc" class="personality-sub">🔍 You use AI as your primary source of truth.</p>
+                </section>
+
+                <div class="stats-grid" id="core-stats">
+                    <!-- Dynamic Stat Cards -->
+                </div>
+
+                <div class="analysis-row">
+                    <div class="panel highlight-panel">
+                        <h3>ACTIVITY PEAK</h3>
+                        <div class="activity-items">
+                            <div class="item">
+                                <label>Most Active Day</label>
+                                <p id="active-day-val" class="big-val">-</p>
+                                <span id="active-day-count" class="sub-val">0 prompts</span>
+                            </div>
+                            <div class="item">
+                                <label>Busiest Day of Week</label>
+                                <p id="busiest-dow" class="big-val">-</p>
+                            </div>
+                            <div class="item">
+                                <label>Peak Hour</label>
+                                <p id="peak-hour" class="big-val">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel circle-panel">
+                        <h3>DAY WALKER SCORE</h3>
+                        <div class="circle-container">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path id="score-circle" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <div class="circle-text">
+                                <span id="walker-score">0%</span>
+                            </div>
+                        </div>
+                        <p id="walker-label" class="walker-label">☀️ Day Person</p>
+                        <p class="walker-desc">Chats happened late at night.</p>
+                    </div>
+                </div>
+
+                <section class="panel topics-panel">
+                    <div class="panel-header">
+                        <div>
+                            <label>RENAISSANCE MIND</label>
+                            <h2>TOP TOPICS</h2>
+                        </div>
+                        <div class="topic-count-badge">
+                            <span id="topic-diversity">0</span>
+                            <small>TOPICS</small>
+                        </div>
+                    </div>
+                    <div id="topics-list" class="topics-list">
+                        <!-- Dynamic Progress Bars -->
+                    </div>
+                </section>
+
+                <div class="analysis-row">
+                    <div class="panel emotions-panel">
+                        <h3>EMOTIONAL RANGE</h3>
+                        <div id="emotions-grid" class="emotions-grid">
+                            <!-- Dynamic Emotion Cards -->
+                        </div>
+                    </div>
+                    <div class="panel thread-panel">
+                        <h3>LONGEST THREAD</h3>
+                        <p id="longest-title" class="thread-title">"Untitled"</p>
+                        <span id="longest-count" class="thread-badge">0 MESSAGES</span>
+                        <div class="mini-stats">
+                            <div class="mini-stat">
+                                <span>Images Generated</span>
+                                <strong id="img-count">0</strong>
+                            </div>
+                            <div class="mini-stat">
+                                <span>Voice Mode Use</span>
+                                <strong id="voice-count">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="habits-row">
+                    <div class="panel flag-panel red-flags">
+                        <h3>🚩 RED FLAGS</h3>
+                        <ul id="red-flags-list"></ul>
+                    </div>
+                    <div class="panel flag-panel green-flags">
+                        <h3>✅ GREEN FLAGS</h3>
+                        <ul id="green-flags-list"></ul>
+                    </div>
+                </section>
+
+                <footer class="final-footer">
+                    <h2>Thanks for chatting!</h2>
+                    <button onclick="location.reload()" class="btn-primary">START OVER</button>
+                    <p class="disclaimer">Built with Privacy. No data leaves your browser.</p>
+                </footer>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>
